@@ -6,9 +6,9 @@ services:
     container_name: librairie-mysql
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: librairie
-      MYSQL_USER: libraire
-      MYSQL_PASSWORD: libraire
+      MYSQL_DATABASE: library_db
+      MYSQL_USER: library_app
+      MYSQL_PASSWORD: JQ?U>h(tqEzR9Tz9
     ports:
       - "3306:3306"
     volumes:
