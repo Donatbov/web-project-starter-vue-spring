@@ -6,7 +6,6 @@ import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/books")
@@ -24,7 +23,7 @@ public class BookController {
     }
 
     @GetMapping("/{id}")
-    public Optional<Book> getById(@PathVariable Long id) {
+    public Book getById(@PathVariable Long id) {
         return bookService.getById(id);
     }
 

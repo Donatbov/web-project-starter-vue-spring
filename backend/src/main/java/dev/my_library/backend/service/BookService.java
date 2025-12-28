@@ -2,10 +2,10 @@ package dev.my_library.backend.service;
 
 import dev.my_library.backend.model.Book;
 import dev.my_library.backend.repository.BookRepository;
+import dev.my_library.backend.exception.BookNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class BookService {
@@ -19,8 +19,9 @@ public class BookService {
         return bookRepository.findAll();
     }
 
-    public Optional<Book> getById(Long id) {
-        return bookRepository.findById(id);
+    public Book getById(Long id) {
+        return bookRepository.findById(id)
+                .orElseThrow(() -> new BookNotFoundException(id));
     }
 
     public Book save(Book book) {
@@ -34,7 +35,7 @@ public class BookService {
                     book.setAuthor(bookDetails.getAuthor());
                     return bookRepository.save(book);
                 })
-                .orElseThrow(() -> new RuntimeException("Book not found with id " + id));
+                .orElseThrow(() -> new BookNotFoundException(id));
     }
 
     public void delete(Long id) {
