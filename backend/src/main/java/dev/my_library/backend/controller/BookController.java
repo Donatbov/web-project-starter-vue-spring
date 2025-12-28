@@ -2,6 +2,7 @@ package dev.my_library.backend.controller;
 
 import dev.my_library.backend.model.Book;
 import dev.my_library.backend.service.BookService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -28,12 +29,12 @@ public class BookController {
     }
 
     @PostMapping
-    public Book create(@RequestBody Book book) {
+    public Book create(@Valid @RequestBody Book book) {
         return bookService.save(book);
     }
 
     @PutMapping("/{id}")
-    public Book update(@PathVariable Long id, @RequestBody Book bookDetails) {
+    public Book update(@PathVariable Long id, @Valid @RequestBody Book bookDetails) {
         return bookService.update(id, bookDetails);
     }
 
