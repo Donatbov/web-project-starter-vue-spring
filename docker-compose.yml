@@ -1,7 +1,7 @@
 services:
   mysql:
     image: mysql:8.0
-    container_name: librairie-mysql
+    container_name: library-mysql
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: library_db
