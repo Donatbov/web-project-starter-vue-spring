@@ -27,8 +27,14 @@ public class BookService {
         return bookRepository.save(book);
     }
 
-    public void delete(Book book) {
-        bookRepository.delete(book);
+    public Book update (Long id, Book bookDetails) {
+        return bookRepository.findById(id)
+                .map(book -> {
+                    book.setTitle(bookDetails.getTitle());
+                    book.setAuthor(bookDetails.getAuthor());
+                    return bookRepository.save(book);
+                })
+                .orElseThrow(() -> new RuntimeException("Book not found with id " + id));
     }
 
     public void delete(Long id) {
