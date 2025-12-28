@@ -22,8 +22,8 @@ public class BookController {
         return bookService.getAll();
     }
 
-    @GetMapping
-    public Optional<Book> getById(@RequestParam Long id) {
+    @GetMapping("/{id}")
+    public Optional<Book> getById(@PathVariable Long id) {
         return bookService.getById(id);
     }
 
@@ -32,13 +32,8 @@ public class BookController {
         return bookService.save(book);
     }
 
-    @DeleteMapping
-    public void delete(@RequestBody Book book) {
-        bookService.delete(book);
-    }
-
-    @DeleteMapping
-    public void deleteById(@RequestParam Long id) {
+    @DeleteMapping("/{id}")
+    public void deleteById(@PathVariable Long id) {
         bookService.delete(id);
     }
 }
