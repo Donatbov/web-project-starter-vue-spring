@@ -4,9 +4,9 @@ services:
     container_name: library-mysql
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: library_db
-      MYSQL_USER: library_app
-      MYSQL_PASSWORD: JQ?U>h(tqEzR9Tz9
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
     ports:
       - "3306:3306"
     volumes:
