@@ -1,10 +1,19 @@
 <script setup>
-import BookManager from "./components/BookManager.vue";
 </script>
 
 <template>
-  <BookManager />
+  <nav>
+    <RouterLink to="/">Go to Home</RouterLink>
+    <RouterLink to="/book-manager">Go to BookManager</RouterLink>
+  </nav>
+  <main>
+    <RouterView />
+  </main>
 </template>
 
 <style scoped>
+nav {
+  display: flex;
+  justify-content: space-evenly;
+}
 </style>
